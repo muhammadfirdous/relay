@@ -1,0 +1,17 @@
+.env
+.venv/
+.relay/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.gguf
+.DS_Store
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+.ruff_cache/
+.vscode/

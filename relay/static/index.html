@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Plan, implement and review local code changes with three agents and your own engineering documents."
+    />
+    <title>Relay · Coding workspace</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/static/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to task</a>
+    <div id="shell">
+      <button id="veil" aria-label="Close sidebar" data-action="sidebar"></button>
+      <aside id="sidebar" aria-label="Workspace"></aside>
+      <main id="main" tabindex="-1">
+        <header id="top"></header>
+        <div id="task"><div class="waiting">Connecting to your workspace…</div></div>
+      </main>
+    </div>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status"></div>
+    <input id="upload" type="file" accept=".md,.pdf,.txt" hidden />
+  </body>
+</html>
