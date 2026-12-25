@@ -2,6 +2,55 @@
 
 Relay is a local coding assistant. It can review or edit up to 20 existing files together. For trusted projects it can build a temporary copy, run tests and use failures to repair a draft. You approve the initial patch. Optionally, you can let Relay correct a changed line if a post-launch check or project verification command fails. Three LangGraph agents share a read-only MCP server and a searchable document library. The command-line server defaults to [127.0.0.1:8765](http://127.0.0.1:8765/). No frontend build or cloud account is required.
 
+## Video tutorial
+
+Watch Relay fix a JavaScript bug that slipped past the original test. The walkthrough covers macOS setup, automatic repairs, reviewing the diff and verifying an Android app on an emulator.
+
+https://github.com/user-attachments/assets/229ee5b4-b535-4ee3-b26d-aa84c5e85536
+
+[Download the video](https://github.com/muhammadfirdous/relay/raw/refs/heads/main/docs/tutorial/Relay-Tutorial.mp4) · 2 min 48 sec · 1080p · English narration and captions
+
+<details>
+<summary>Follow along with the JavaScript example</summary>
+
+Create a folder named `names` next to the `relay` folder. Add these four files to `names`. The original function trims the ends but leaves repeated spaces between words.
+
+**`package.json`**
+
+```json
+{"type":"module"}
+```
+
+**`logic.js`**
+
+```js
+export function cleanName(name) {
+  return name.trim();
+}
+```
+
+**`test.js`**
+
+```js
+import {cleanName} from './logic.js';
+if (cleanName('  Alex ') !== 'Alex') throw new Error('Expected Alex');
+```
+
+**`verify.js`**
+
+```js
+import {cleanName} from './logic.js';
+if (cleanName(' Kim   Li ') !== 'Kim Li') throw new Error('Expected Kim Li');
+```
+
+Install Node.js and [set up a local model](#local-model). From the Relay folder with your virtual environment active, run `python -m relay --repo ../names --open`.
+
+1. In **Settings → Configure commands**, enter `node test.js` for the original and draft, and `node verify.js` for verification after Apply. Only enable commands for code you trust.
+2. Choose **Edit files → AI edit**, select `logic.js` and ask “Update cleanName to replace any run of whitespace inside the name with a single space. Keep trimming both ends.”
+3. Choose **Preview changes**. Inspect **Checks** and **Changes**, then select **Apply & verify** if the diff looks right. Generated cases and repair attempts can vary. The final result should be `Kim Li` with one space.
+
+</details>
+
 ## Quick start
 
 [Set up Relay](#installation) with Python 3.12. Start the guided examples with `python -m relay --open`. For AI edits, [install a local model](#local-model) or [configure an endpoint](#optional-chat-endpoint). No model weights, credentials or task history are included.
